@@ -177,11 +177,12 @@ const DomainSearchForm: React.FC<DomainSearchFormProps> = ({
                                         fontFamily: 'inherit',
                                         textAlign: 'left',
                                     }}
-                            >
-                                <span style={{ fontSize: 16 }}>{c.flagEmoji}</span>
-                                {c.name}
-                            </button>
-                        ))}
+                                >
+                                    <span style={{ fontSize: 16 }}>{c.flagEmoji}</span>
+                                    {c.name}
+                                </button>
+                            ))
+                        )}
                     </div>
                 )}
             </div>

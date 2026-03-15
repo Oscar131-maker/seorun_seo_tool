@@ -69,7 +69,7 @@ const PersistentTooltip: React.FC<PersistentTooltipProps> = ({ children, style, 
             boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
             borderRadius: 6,
             padding: '8px 12px',
-            zIndex: 10,
+            zIndex: 999,
             minWidth: 160,
             ...style,
         }}

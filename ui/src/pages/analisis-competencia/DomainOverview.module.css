@@ -1,0 +1,917 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Domain Overview — Scoped CSS Module
+   ══════════════════════════════════════════════════════════════════════ */
+
+.page {
+    padding: 0 0 40px;
+}
+
+/* ── TOP ACTIONS ── */
+.topActions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 28px 0;
+    font-size: 12.5px;
+    color: #1a73e8;
+}
+
+.topActions a {
+    color: #1a73e8;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.topActions a:hover {
+    text-decoration: underline;
+}
+
+.btnExport {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid #c5cad3;
+    padding: 5px 12px;
+    border-radius: 4px;
+    background: #fff;
+    color: #3c4043;
+    font-size: 12.5px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btnExport:hover {
+    background: #f8f9fa;
+}
+
+/* ── PAGE HEADER ── */
+.pageHeader {
+    padding: 10px 28px 0;
+}
+
+.breadcrumb {
+    font-size: 12px;
+    color: #5f6368;
+    margin-bottom: 6px;
+}
+
+.breadcrumb span {
+    margin: 0 4px;
+}
+
+.breadcrumb a {
+    color: #5f6368;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.domainTitle {
+    font-size: 20px;
+    font-weight: 400;
+    color: #1c1c1c;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.domainLink {
+    color: #1a73e8;
+    font-weight: 500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.domainLink:hover {
+    text-decoration: underline;
+}
+
+/* ── FILTER BAR ── */
+.filterBar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.filterBtn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid #c5cad3;
+    border-radius: 4px;
+    background: #fff;
+    font-size: 12.5px;
+    color: #3c4043;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.filterBtn:hover {
+    background: #f8f9fa;
+}
+
+.activeGlobe {
+    background: #fff;
+    border-color: #1a73e8;
+    color: #1a73e8;
+}
+
+.filterBtnOutline {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid #c5cad3;
+    border-radius: 4px;
+    background: #fff;
+    font-size: 12.5px;
+    color: #3c4043;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.filterBtnOutline:hover {
+    background: #f8f9fa;
+}
+
+/* ── MAIN GRID ── */
+.mainGrid {
+    padding: 0 28px 28px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+/* ── CARDS ── */
+.card {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #e0e3e8;
+    padding: 18px 20px;
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.badgeAi {
+    background: #f3e5f5;
+    color: #7b1fa2;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 12px;
+}
+
+.cardDate {
+    font-size: 12px;
+    color: #5f6368;
+}
+
+/* ── AI METRICS ── */
+.aiMetrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #f0f2f5;
+    padding-bottom: 14px;
+}
+
+.aiMetricLabel {
+    font-size: 11.5px;
+    color: #5f6368;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.aiMetricValue {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a73e8;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ── PLATFORM LIST ── */
+.platformList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.platformRow {
+    display: grid;
+    grid-template-columns: 24px 1fr auto auto;
+    align-items: center;
+    gap: 6px;
+}
+
+.platformIcon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.platformName {
+    font-size: 12.5px;
+    color: #3c4043;
+}
+
+.platformVal {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1a73e8;
+    text-align: right;
+    min-width: 20px;
+}
+
+/* ── SEO CARD ── */
+.seoCard {}
+
+.badgeSeo {
+    background: #e3f2fd;
+    color: #1565c0;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.seoMetricsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-bottom: 1px solid #f0f2f5;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+}
+
+.seoMetric {
+    padding: 0 16px;
+    border-right: 1px solid #f0f2f5;
+}
+
+.seoMetric:first-child {
+    padding-left: 0;
+}
+
+.seoMetric:last-child {
+    border-right: none;
+}
+
+.seoMetricLabel {
+    font-size: 11.5px;
+    color: #5f6368;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.helpCircle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid #9aa0a6;
+    color: #9aa0a6;
+    font-size: 9px;
+    cursor: help;
+    flex-shrink: 0;
+    font-weight: 700;
+}
+
+.seoMetricValue {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a73e8;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.change {
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #d93025;
+}
+
+.pos {
+    color: #1e8e3e;
+}
+
+.badgeQuality {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: #e6f4ea;
+    color: #1e8e3e;
+}
+
+.badgeExcellent {
+    background: #c8e6c9;
+    color: #1b5e20;
+}
+
+.badgeGood {
+    background: #e6f4ea;
+    color: #1e8e3e;
+}
+
+.badgeRegular {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.badgeLow {
+    background: #fce8e6;
+    color: #c5221f;
+}
+
+.seoMetricsGrid2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+}
+
+.seoMetric2 {
+    padding: 0 16px;
+    border-right: 1px solid #f0f2f5;
+}
+
+.seoMetric2:first-child {
+    padding-left: 0;
+}
+
+.seoMetric2:last-child {
+    border-right: none;
+}
+
+/* ── SECTION 2: CHARTS ── */
+.outerCard {
+    background: #fff;
+    border: 1px solid #e0e3e8;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 0 28px 28px;
+}
+
+.topBar {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid #f0f2f5;
+    gap: 32px;
+}
+
+.timeRange {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 18px;
+    font-size: 13px;
+    color: #5f6368;
+    flex: 1;
+}
+
+.timeRange span {
+    cursor: pointer;
+    padding: 4px 2px;
+}
+
+.timeRange span:hover {
+    color: #1c1c1c;
+}
+
+.timeActive {
+    color: #1a73e8 !important;
+    font-weight: 500;
+    border-bottom: 2px solid #1a73e8;
+    padding-bottom: 2px !important;
+}
+
+.mainLayout {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.sectionBlock {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.sectionTitle {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1c1c1c;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.countryTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.countryTable thead tr th {
+    font-size: 11.5px;
+    color: #5f6368;
+    font-weight: 400;
+    text-align: left;
+    padding: 0 8px 8px 0;
+}
+
+.countryTable tbody tr td {
+    padding: 7px 8px 7px 0;
+    font-size: 13px;
+    color: #3c4043;
+}
+
+.highlighted {
+    background: #f8f9fa;
+}
+
+.countryName {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* ── DONUT SECTION ── */
+.donutSection {
+    padding: 16px 20px 20px;
+}
+
+.donutLayout {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 14px;
+}
+
+.donutLegend {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #3c4043;
+}
+
+.legendDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legendPct {
+    margin-left: auto;
+    color: #1a73e8;
+    font-weight: 500;
+    font-size: 12px;
+    min-width: 44px;
+    text-align: right;
+}
+
+/* ── CHART SECTIONS ── */
+.chartSection {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.chartTitle {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1c1c1c;
+    margin-bottom: 10px;
+}
+
+.legendBar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.legendItemInline {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: #3c4043;
+    cursor: pointer;
+}
+
+.legendCheck {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: #fff;
+}
+
+.lcBlue {
+    background: #4db6f5;
+}
+
+.lcOrange {
+    background: #ff9800;
+}
+
+.lcGreen {
+    background: #34a853;
+}
+
+.chartPlaceholder {
+    position: relative;
+    overflow: hidden;
+}
+
+.xAxis {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0 0;
+    font-size: 11px;
+    color: #9aa0a6;
+}
+
+/* ── KW LEGEND ── */
+.kwLegend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: #3c4043;
+}
+
+.kwLegendItem {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.kwCheck {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    color: #fff;
+}
+
+/* ── SECTION 3 ── */
+.pageTitle {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1c1c1c;
+    margin: 0 28px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #1a73e8;
+}
+
+.grid2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 0 28px 14px;
+}
+
+.cardTitle {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1c1c1c;
+    margin-bottom: 14px;
+}
+
+.cardTitleCount {
+    font-weight: 400;
+    color: #5f6368;
+    margin-left: 4px;
+}
+
+/* ── KEYWORD TABLE ── */
+.kwTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 14px;
+}
+
+.kwTable thead tr th {
+    font-size: 11.5px;
+    color: #5f6368;
+    font-weight: 400;
+    text-align: left;
+    padding: 0 8px 8px 0;
+    border-bottom: 1px solid #f0f2f5;
+    white-space: nowrap;
+}
+
+.kwTable thead tr th:not(:first-child) {
+    text-align: right;
+}
+
+.kwTable tbody tr td {
+    padding: 9px 8px 9px 0;
+    font-size: 12.5px;
+    color: #3c4043;
+    border-bottom: 1px solid #f8f9fa;
+    vertical-align: middle;
+}
+
+.kwTable tbody tr td:not(:first-child) {
+    text-align: right;
+}
+
+.kwTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.kwLink {
+    color: #1a73e8;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.kwLink:hover {
+    text-decoration: underline;
+}
+
+/* ── BUTTONS ── */
+.btnBlue {
+    display: inline-flex;
+    align-items: center;
+    background: #1a73e8;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btnBlue:hover {
+    background: #1765cc;
+}
+
+.btnPurple {
+    display: inline-flex;
+    align-items: center;
+    background: #7c3aed;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 7px 18px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btnPurple:hover {
+    background: #6d28d9;
+}
+
+/* ── TEMAS ── */
+.temasHeader {
+    margin-bottom: 12px;
+}
+
+.temasRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1c1c1c;
+    margin-bottom: 4px;
+}
+
+.sparkle {
+    color: #7c3aed;
+    font-size: 13px;
+}
+
+.temasPreview {
+    border: 1px solid #e0e3e8;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.temasBlurRow {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #f8f9fa;
+}
+
+.blurChip {
+    height: 22px;
+    border-radius: 11px;
+    background: #dde1e7;
+    opacity: 0.6;
+}
+
+.temasCenter {
+    padding: 28px 20px;
+    text-align: center;
+    background: #f3f0fc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.temasCenter p {
+    font-size: 13px;
+    color: #3c4043;
+}
+
+/* ── INTENT ── */
+.intentStackedBar {
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    margin-bottom: 16px;
+}
+
+.intentTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.intentTable thead tr th {
+    font-size: 11.5px;
+    color: #5f6368;
+    font-weight: 400;
+    text-align: left;
+    padding: 0 8px 8px 0;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.intentTable thead tr th:not(:first-child) {
+    text-align: right;
+}
+
+.intentTable tbody tr td {
+    padding: 10px 8px 10px 0;
+    font-size: 12.5px;
+    border-bottom: 1px solid #f8f9fa;
+    vertical-align: middle;
+}
+
+.intentTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.intentTable tbody tr td:not(:first-child) {
+    text-align: right;
+}
+
+/* ── COMPETITORS TABLE ── */
+.compTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.compTable thead tr th {
+    font-size: 11.5px;
+    color: #5f6368;
+    font-weight: 400;
+    text-align: left;
+    padding: 0 8px 8px 0;
+    border-bottom: 1px solid #f0f2f5;
+    white-space: nowrap;
+}
+
+.compTable thead tr th:not(:first-child) {
+    text-align: right;
+}
+
+.compTable tbody tr td {
+    padding: 9px 8px 9px 0;
+    font-size: 12.5px;
+    color: #3c4043;
+    border-bottom: 1px solid #f8f9fa;
+    vertical-align: middle;
+}
+
+.compTable tbody tr td:not(:first-child) {
+    text-align: right;
+}
+
+.compTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.compLink {
+    color: #1a73e8;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.compLink:hover {
+    text-decoration: underline;
+}
+
+/* ── SCATTER CHART ── */
+.scatterLegend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    color: #3c4043;
+}
+
+.scatterLegendItem {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.scatterChart {
+    position: relative;
+    height: 230px;
+    border-left: 1px solid #e0e3e8;
+    border-bottom: 1px solid #e0e3e8;
+    margin-left: 42px;
+}
+
+.scatterPoint {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    transform: translate(-50%, 50%);
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.scatterPoint:hover {
+    opacity: 0.8;
+    transform: translate(-50%, 50%) scale(1.3);
+}
+
+.scatterXAxis {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 42px;
+    padding-top: 4px;
+    font-size: 10.5px;
+    color: #9aa0a6;
+}

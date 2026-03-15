@@ -187,7 +187,6 @@
 
 .stackedBarsContainer {
     position: relative;
-    overflow: hidden;
 }
 .stackedLabels {
     display: flex;

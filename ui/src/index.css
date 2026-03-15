@@ -165,6 +165,11 @@ ul, ol {
   background: var(--neutral-400);
 }
 
+/* ─── Tooltips ───────────────────────────────────────────────────────── */
+.recharts-tooltip-wrapper {
+  z-index: 9999 !important;
+}
+
 /* ─── Utility: Text Alignment ────────────────────────────────────────── */
 .text-right { text-align: right; }
 .text-left { text-align: left; }

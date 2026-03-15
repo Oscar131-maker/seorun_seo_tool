@@ -36,7 +36,7 @@ export default function Login({ onLoginSuccess }: LoginProps) {
                 msg = JSON.stringify(msg);
             }
             if (msg.includes('Failed to fetch')) {
-               msg = 'No se pudo conectar al servidor. Verifica que el backend esté corriendo en el puerto 8000.';
+               msg = 'Error de red (Failed to fetch). Posibles causas: CORS o Backend apagado/inaccesible.';
             }
             setError(msg);
         } finally {

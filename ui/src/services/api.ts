@@ -213,6 +213,11 @@ export async function login(email: string, password: string) {
             throw new Error(errorData?.detail ? (typeof errorData.detail === 'string' ? errorData.detail : JSON.stringify(errorData.detail)) : `Fallo al iniciar sesión (${response.status})`);
         }
 
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.includes("text/html")) {
+            throw new Error(`Respuesta HTML en lugar de JSON. Revisa VITE_API_URL o la configuración de rutas de tu servidor: ${API_BASE}`);
+        }
+
         return await response.json();
     } catch (err: any) {
         if (err.name === 'AbortError') {

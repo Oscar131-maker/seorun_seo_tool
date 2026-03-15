@@ -33,6 +33,13 @@ const KeywordOverviewLanding: React.FC = () => {
     const [country, setCountry] = useState(databases.find(d => d.code === 'es') || databases[0]);
     const [showLangDrop, setShowLangDrop] = useState(false);
     const [showCountryDrop, setShowCountryDrop] = useState(false);
+    
+    // Search states for dropdowns
+    const [langSearch, setLangSearch] = useState('');
+    const [countrySearch, setCountrySearch] = useState('');
+
+    const filteredLanguages = configLanguages.filter(l => l.name.toLowerCase().includes(langSearch.toLowerCase()));
+    const filteredCountries = databases.filter(c => c.name.toLowerCase().includes(countrySearch.toLowerCase()));
 
     const handleSearch = () => {
         if (keyword.trim()) {
@@ -111,23 +118,37 @@ const KeywordOverviewLanding: React.FC = () => {
                                 borderRadius: 'var(--radius-md)', boxShadow: '0 6px 20px rgba(0,0,0,0.12)',
                                 zIndex: 100, minWidth: 160, maxHeight: 300, overflowY: 'auto',
                             }}>
-                                {configLanguages.map(lang => (
-                                    <button
-                                        key={lang.code}
-                                        onClick={() => { setLanguage(lang); setShowLangDrop(false); }}
-                                        style={{
-                                            width: '100%', padding: '8px 14px', fontSize: 13,
-                                            textAlign: 'left', fontWeight: language.code === lang.code ? 600 : 400,
-                                            color: language.code === lang.code ? 'var(--primary-600)' : 'var(--neutral-700)',
-                                            background: language.code === lang.code ? 'var(--primary-50)' : 'transparent',
-                                            cursor: 'pointer',
-                                        }}
-                                        onMouseEnter={e => { if (language.code !== lang.code) (e.currentTarget.style.background = 'var(--neutral-50)'); }}
-                                        onMouseLeave={e => { if (language.code !== lang.code) (e.currentTarget.style.background = 'transparent'); }}
-                                    >
-                                        {lang.name}
-                                    </button>
-                                ))}
+                                <div style={{ padding: '8px', borderBottom: '1px solid var(--neutral-200)', position: 'sticky', top: 0, background: 'var(--white)', zIndex: 2 }}>
+                                    <input 
+                                        autoFocus
+                                        type="text" 
+                                        placeholder="Buscar idioma..." 
+                                        value={langSearch}
+                                        onChange={(e) => setLangSearch(e.target.value)}
+                                        style={{ width: '100%', padding: '6px', fontSize: 12, border: '1px solid var(--neutral-300)', borderRadius: 'var(--radius-sm)', outline: 'none' }}
+                                    />
+                                </div>
+                                {filteredLanguages.length === 0 ? (
+                                    <div style={{ padding: '12px', fontSize: 13, color: 'var(--neutral-500)', textAlign: 'center' }}>Sin resultados</div>
+                                ) : (
+                                    filteredLanguages.map(lang => (
+                                        <button
+                                            key={lang.code}
+                                            onClick={() => { setLanguage(lang); setShowLangDrop(false); setLangSearch(''); }}
+                                            style={{
+                                                width: '100%', padding: '8px 14px', fontSize: 13,
+                                                textAlign: 'left', fontWeight: language.code === lang.code ? 600 : 400,
+                                                color: language.code === lang.code ? 'var(--primary-600)' : 'var(--neutral-700)',
+                                                background: language.code === lang.code ? 'var(--primary-50)' : 'transparent',
+                                                cursor: 'pointer',
+                                            }}
+                                            onMouseEnter={e => { if (language.code !== lang.code) (e.currentTarget.style.background = 'var(--neutral-50)'); }}
+                                            onMouseLeave={e => { if (language.code !== lang.code) (e.currentTarget.style.background = 'transparent'); }}
+                                        >
+                                            {lang.name}
+                                        </button>
+                                    ))
+                                )}
                             </div>
                         )}
                     </div>
@@ -155,24 +176,38 @@ const KeywordOverviewLanding: React.FC = () => {
                                 borderRadius: 'var(--radius-md)', boxShadow: '0 6px 20px rgba(0,0,0,0.12)',
                                 zIndex: 100, minWidth: 220, maxHeight: 300, overflowY: 'auto',
                             }}>
-                                {databases.map(c => (
-                                    <button
-                                        key={c.code}
-                                        onClick={() => { setCountry(c); setShowCountryDrop(false); }}
-                                        style={{
-                                            width: '100%', padding: '8px 14px', fontSize: 13,
-                                            textAlign: 'left', display: 'flex', alignItems: 'center', gap: 8,
-                                            fontWeight: country.code === c.code ? 600 : 400,
-                                            color: country.code === c.code ? 'var(--primary-600)' : 'var(--neutral-700)',
-                                            background: country.code === c.code ? 'var(--primary-50)' : 'transparent',
-                                            cursor: 'pointer',
-                                        }}
-                                        onMouseEnter={e => { if (country.code !== c.code) (e.currentTarget.style.background = 'var(--neutral-50)'); }}
-                                        onMouseLeave={e => { if (country.code !== c.code) (e.currentTarget.style.background = 'transparent'); }}
-                                    >
-                                        <span style={{ fontSize: 16 }}>{c.flagEmoji}</span> {c.name}
-                                    </button>
-                                ))}
+                                <div style={{ padding: '8px', borderBottom: '1px solid var(--neutral-200)', position: 'sticky', top: 0, background: 'var(--white)', zIndex: 2 }}>
+                                    <input 
+                                        autoFocus
+                                        type="text" 
+                                        placeholder="Buscar país..." 
+                                        value={countrySearch}
+                                        onChange={(e) => setCountrySearch(e.target.value)}
+                                        style={{ width: '100%', padding: '6px', fontSize: 12, border: '1px solid var(--neutral-300)', borderRadius: 'var(--radius-sm)', outline: 'none' }}
+                                    />
+                                </div>
+                                {filteredCountries.length === 0 ? (
+                                    <div style={{ padding: '12px', fontSize: 13, color: 'var(--neutral-500)', textAlign: 'center' }}>Sin resultados</div>
+                                ) : (
+                                    filteredCountries.map(c => (
+                                        <button
+                                            key={c.code}
+                                            onClick={() => { setCountry(c); setShowCountryDrop(false); setCountrySearch(''); }}
+                                            style={{
+                                                width: '100%', padding: '8px 14px', fontSize: 13,
+                                                textAlign: 'left', display: 'flex', alignItems: 'center', gap: 8,
+                                                fontWeight: country.code === c.code ? 600 : 400,
+                                                color: country.code === c.code ? 'var(--primary-600)' : 'var(--neutral-700)',
+                                                background: country.code === c.code ? 'var(--primary-50)' : 'transparent',
+                                                cursor: 'pointer',
+                                            }}
+                                            onMouseEnter={e => { if (country.code !== c.code) (e.currentTarget.style.background = 'var(--neutral-50)'); }}
+                                            onMouseLeave={e => { if (country.code !== c.code) (e.currentTarget.style.background = 'transparent'); }}
+                                        >
+                                            <span style={{ fontSize: 16 }}>{c.flagEmoji}</span> {c.name}
+                                        </button>
+                                    ))
+                                )}
                             </div>
                         )}
                     </div>

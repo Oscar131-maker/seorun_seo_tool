@@ -98,6 +98,7 @@ const Component: React.FC = () => {
     ]);
     const [formCountry, setFormCountry] = useState('México');
     const [showCountryDropdown, setShowCountryDropdown] = useState(false);
+    const [countrySearch, setCountrySearch] = useState('');
     const countryDropdownRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -112,6 +113,7 @@ const Component: React.FC = () => {
     }, [showCountryDropdown]);
 
     const activeCountryObj = databases.find(d => d.name === formCountry) || databases.find(d => d.name === 'México') || databases[0];
+    const filteredCountries = databases.filter(c => c.name.toLowerCase().includes(countrySearch.toLowerCase()));
 
     // Chart toggle state: which domains are visible in the chart
     const [visibleDomains, setVisibleDomains] = useState<Set<string>>(new Set(domainNames));
@@ -435,13 +437,28 @@ const Component: React.FC = () => {
                                     <span style={{ fontSize: 18 }}>{activeCountryObj.flagEmoji}</span>{formCountry}<ChevronDown size={12} color="#6b7280" />
                                 </div>
                                 {showCountryDropdown && (
-                                    <div style={{ position: 'absolute', top: '100%', right: 0, marginTop: 4, background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, boxShadow: '0 4px 16px rgba(0,0,0,0.1)', zIndex: 50, minWidth: 180, maxHeight: 280, overflowY: 'auto', padding: '4px 0' }}>
-                                        {databases.map(c => (
-                                            <div key={c.code} onClick={() => { setFormCountry(c.name); setShowCountryDropdown(false); }} style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '8px 14px', background: c.name === formCountry ? '#f3f4f6' : 'transparent', cursor: 'pointer', fontSize: 13, color: '#374151', fontFamily: 'inherit', textAlign: 'left' }}>
-                                                <span style={{ fontSize: 16 }}>{c.flagEmoji}</span>
-                                                {c.name}
-                                            </div>
-                                        ))}
+                                    <div style={{ position: 'absolute', top: '100%', right: 0, marginTop: 4, background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, boxShadow: '0 4px 16px rgba(0,0,0,0.1)', zIndex: 50, minWidth: 200, maxHeight: 280, overflowY: 'auto', padding: '4px 0' }}>
+                                        <div style={{ padding: '8px 12px', borderBottom: '1px solid #e5e7eb', position: 'sticky', top: 0, background: '#fff', zIndex: 2 }}>
+                                            <input 
+                                                autoFocus
+                                                type="text" 
+                                                placeholder="Buscar país..." 
+                                                value={countrySearch}
+                                                onChange={(e) => setCountrySearch(e.target.value)}
+                                                style={{ width: '100%', padding: '6px 8px', fontSize: 13, border: '1px solid #d1d5db', borderRadius: 4, outline: 'none' }}
+                                                onClick={(e) => e.stopPropagation()}
+                                            />
+                                        </div>
+                                        {filteredCountries.length === 0 ? (
+                                            <div style={{ padding: '12px', fontSize: 13, color: '#6b7280', textAlign: 'center' }}>Sin resultados</div>
+                                        ) : (
+                                            filteredCountries.map(c => (
+                                                <div key={c.code} onClick={() => { setFormCountry(c.name); setShowCountryDropdown(false); setCountrySearch(''); }} style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '8px 14px', background: c.name === formCountry ? '#f3f4f6' : 'transparent', cursor: 'pointer', fontSize: 13, color: '#374151', fontFamily: 'inherit', textAlign: 'left' }}>
+                                                    <span style={{ fontSize: 16 }}>{c.flagEmoji}</span>
+                                                    {c.name}
+                                                </div>
+                                            ))
+                                        )}
                                     </div>
                                 )}
                             </div>
